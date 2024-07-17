@@ -1,0 +1,281 @@
+.menu {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 800px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 20px 100px;
+    border-radius: 10px;
+}
+
+.list-class,
+.score-view,
+.bch-view,
+.vbhd-view,
+.taikhoan-view,
+.profile {
+    background-color: yellow;
+    /* width: 150px; */
+    flex: 1;
+    padding: 20px 10px;
+    border: 1px solid rgb(218, 218, 218);
+    box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    cursor: pointer;
+
+    -webkit-user-select: none; 
+    -moz-user-select: none; 
+    -ms-user-select: none; 
+    user-select: none; 
+}
+
+@media only screen and (max-width: 600px){
+    .menu {
+        width: 90%;
+        flex-direction: column;
+        padding: 20px 5px;
+        border: none;
+        justify-content: center;
+    }
+    .menu div {
+        width: 100%;
+    }
+    .top-title > div {
+        font-size: 22px;
+        text-align: center;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+    .top-title > div:nth-child(2) {
+        font-size: 18px;
+        text-align: center;
+        font-weight: 600;
+    }
+    .top {
+        padding: 10px 10px;
+    }
+    .welcome {
+        font-size: 12px;
+        padding: 8px 0 5px 0;
+    }
+    .body {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+    .list-class,
+    .score-view,
+    .bch-view,
+    .vbhd-view,
+    .taikhoan-view,
+    .profile {
+        flex: 1;
+        padding: 10px 0;
+        border: 1px solid rgb(218, 218, 218);
+        box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.3);
+        border-radius: 5px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: start;
+        background-color: white;
+        cursor: pointer;
+    }
+    .profile {
+        padding: 0 0;
+    }
+    .setting-default {
+        padding: 10px 0;
+    }
+    .list-class i,
+    .score-view i,
+    .bch-view i,
+    .vbhd-view i,
+    .taikhoan-view i,
+    .profile i {
+        font-size: 40px;
+        margin-left: 0;
+    }
+    .list-class > div:first-child,
+    .score-view > div:first-child,
+    .bch-view > div:first-child,
+    .vbhd-view > div:first-child,
+    .taikhoan-view > div:first-child,
+    .profile > div:first-child {
+        width: 30%;
+    }
+    .list-class > div:nth-child(2),
+    .score-view > div:nth-child(2),
+    .bch-view > div:nth-child(2),
+    .vbhd-view > div:nth-child(2),
+    .taikhoan-view > div:nth-child(2),
+    .profile > div:nth-child(2) {
+        font-weight: 800;
+        font-size: 18px;
+        text-align: start;
+        margin-top: 0;
+        margin-left: 0;
+        width: 70%;
+    }
+    .img-avatar {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 50px;
+        padding: 2px;
+        border: 1px solid rgb(199, 199, 199);
+    }
+    .address-profile div {
+        font-size: 18px !important;
+        font-weight: bold !important;
+    }
+    
+    /* BCH */
+    .bch-show {
+        grid-template-columns: 1fr;
+        column-gap: 25px;
+        row-gap: 25px;
+    }
+    .bch-position-class {
+        margin: 10px 0;
+        font-size: 14px;
+    }
+    .info-bch {
+        width: 100%;
+        margin-bottom: 40px;
+    }
+    
+    .info-bch > div {
+        flex: 1;
+        text-align: center;
+    }
+    .info-bch > div > div:first-child {
+        font-size: 15px;
+    }
+    
+    .info-bch > div > div:nth-child(2) {
+        font-size: 15px;
+    }
+
+    /* VBHD */
+    .vbhd {
+        padding: 0;
+    }
+    .item-title img {
+        width: 35px !important;
+        height: 35px !important;
+    }
+    .item-title div > div:first-child {
+        font-size: 16px;
+    }
+    
+    .item-title div > div:nth-child(2) {
+        font-size: 12px;
+    }
+    .text-content {
+        font-size: 16px;
+    }
+    .file-content .file-item {
+        font-size: 16px;
+    }
+    .image-content img {
+        width: 48%;
+        max-height: 300px;
+        height: auto;
+        cursor: pointer;
+        margin: 0 2px 2px 2px;
+    }
+    .like-icon > div {
+        margin-left: 15px;
+    }
+    .profile-account {
+        display: flex;
+        flex-direction: column;
+        padding: 50px 12% 100px 12%;
+    }
+    .button-update {
+        position: absolute;
+        bottom: -400px;
+        /* display: flex;
+        justify-content: space-between; */
+    }
+    .button-update input {
+        font-size: 14px;
+        padding: 10px 10px;
+        font-size: 10px;
+    }
+    .input-profile input[type*=date] {
+        background-color: #ffffff;
+    }
+    .left-profile {
+        position: relative;
+    }
+    .right-profile > div:first-child {
+        display: none;
+    }
+    .right-profile > hr {
+        display: none;
+    }
+    .hr-left {
+        display: none;
+    }
+
+    /* Score */
+    .score-top {
+        font-size: 14px;
+        font-weight: bold;
+        margin: 20px 0 5px 0;
+    }
+    .table-score {
+        font-size: 14px !important;
+    }
+    .raise-tb {
+        font-size: 8px;
+        top: 17px;
+        left: -20px;
+        width: auto;
+    }
+    .div-title {
+        font-size: 14px;
+        font-weight: bold;
+    }
+    .div-body {
+        font-size: 14px;
+        text-align: justify;
+        padding-right: 10px;
+    }
+    .div-input {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        padding-right: 10px;
+    }
+    .div-input input {
+        width: 15%;
+        outline: none;
+        border: none;
+        border: 1px solid rgb(188, 188, 188);
+        padding: 5px 0 5px 10px;
+        color: gray;
+        font-weight: bold;
+    }
+    .div-file {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+    .div-file div label {
+        font-size: 14px;
+    }
+    .score-image {
+        font-size: 14px;
+    }
+}

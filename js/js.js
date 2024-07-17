@@ -4,33 +4,38 @@ document.addEventListener("DOMContentLoaded", function(){
     if(requestValue == 'scoreView' || requestValue == 'scoreWatch' || requestValue == 'managerScoreLop' || requestValue == 'managerScoreSV' || requestValue == 'bchMark' || requestValue == 'scoreOfSV' || requestValue == 'bcs-sinhvien' || requestValue == 'bcsMark'){
         const View = document.querySelector('.score-view');
         View.style.color = 'white';
-        View.style.backgroundColor = 'lightblue';
+        View.style.backgroundColor = '#2db5cd';
     }
     else if(requestValue == 'bchView' || requestValue == 'bchAddNew' || requestValue == 'bchUpdate'){
         const View = document.querySelector('.bch-view');
         View.style.color = 'white';
-        View.style.backgroundColor = 'lightblue';
+        View.style.backgroundColor = '#2db5cd';
     }
     else if(requestValue == 'vbhdView'){
         const View = document.querySelector('.vbhd-view');
         View.style.color = 'white';
-        View.style.backgroundColor = 'lightblue';
+        View.style.backgroundColor = '#2db5cd';
     }
     else if(requestValue == 'profile'){
         const View = document.querySelector('.profile');
         View.style.color = 'white';
-        View.style.backgroundColor = 'lightblue';
+        View.style.backgroundColor = '#2db5cd';
     }
     else if(requestValue == 'taikhoanView' || requestValue == 'taikhoanAdd' || requestValue == 'taikhoanUpdate'){
         const View = document.querySelector('.taikhoan-view');
         View.style.color = 'white';
-        View.style.backgroundColor = 'lightblue';
+        View.style.backgroundColor = '#2db5cd';
     }
     else if(requestValue == 'lopView' || requestValue == 'lopAdd' || requestValue == 'lopUpdate' || requestValue == 'sinhvienView' || requestValue == 'sinhvienUpdate' || requestValue == 'sinhvienAdd'){
         const View = document.querySelector('.list-class');
         View.style.color = 'white';
-        View.style.backgroundColor = 'lightblue';
+        View.style.backgroundColor = '#2db5cd';
     }
+    else if(requestValue == null){
+        const View = document.querySelector('.body');
+        View.style.backgroundColor = '#2b97a9'
+    }
+    else{}
 });
 
 document.querySelector(".list-class").addEventListener("click", function(){

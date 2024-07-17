@@ -1,4 +1,7 @@
 $(document).ready(function(){
+    $('.logo').click(function(){
+        window.location.href = "index.php";
+    });
     $(document).on("click", ".cancel-save", function (e) { 
         e.preventDefault();
         window.location.href = "index.php?request=lopView";
@@ -101,9 +104,8 @@ $(document).ready(function(){
     });
     $(document).on("click", ".cancel-save-student", function (e) { 
         e.preventDefault();
-        // var value = $(this).attr('value');
-        // window.location.href = "index.php?request=sinhvienView&idlop=" + value;
-        window.location.href = "index.php?request=bchView";
+        var value = $(this).attr('value');
+        window.location.href = "index.php?request=sinhvienView&idlop=" + value;
     });
     $(document).on("click", ".cancel-save-bch", function (e) { 
         e.preventDefault();
@@ -389,9 +391,6 @@ $(document).ready(function(){
             document.querySelector('.file-name-multi-518').textContent =  fileNames.join(', ');
         }    
     });
-    $('.score-view').click(function(){
-        window.location.href = "index.php?request=scoreView"
-    });
     $('.bch-view').click(function(){
         window.location.href = "index.php?request=bchView";
     });
@@ -556,6 +555,17 @@ $(document).ready(function(){
         var value = $(this).attr('value');
         window.location.href = "./process/vbhd/vbhdAct.php?reqact=delete&id=" + value;
     });
+    
+    if(window.innerWidth <= 600){
+        $('.score-view').click(function(){
+            window.location.href = "index.php?request=scoreViewMobile"
+        });
+    }
+    else {
+        $('.score-view').click(function(){
+            window.location.href = "index.php?request=scoreView"
+        });
+    }
 
 
     $('.mySelect').select2();

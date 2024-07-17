@@ -71,9 +71,14 @@
             case 'scoreWatch':
                 require './process/bangdiem/bangdiemWatch.php';
                 break;
+            case 'scoreViewMobile':
+                require './process/bangdiem/bangdiemViewMobile.php';
+                break;
+            default:
+                require './default.php';
         }
     }
     else{
-
+        require './default.php';
     }
 ?>

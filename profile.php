@@ -4,15 +4,8 @@
     }
 ?>
 <div class="address-profile">
-    <div>Tài Khoản</div>
-    <!-- <div class="profile-address">
-        <div><a href="index.php">Home</a></div>
-        <img style="width: 8px;" src="./images/icon/next-address.png" alt="">
-        <div style="cursor: default;" class="next-address">Tài khoản</div>
-    </div> -->
+    <div>TÀI KHOẢN</div>
 </div>
-<!-- <form class="form-classification" id="form-update" name="form-classification" method="post" enctype="multipart/form-data" 
-    action="./PageManager/process/khachhang/khachhangAct.php?reqact=profileUpdate"> -->
     <div class="profile-account">
         <div class="left-profile">
             <div>THÔNG TIN SINH VIÊN</div>
@@ -31,17 +24,11 @@
             </div>
             <div class="input-profile">
                 <div>Giới tính</div>
-                <!-- <div class="radio-sex">
-                    <input type="radio" checked name="gioitinh" value="nam" id="nam">
-                    <label for="nam">Nam</label>
-                    <input type="radio" name="gioitinh"  value="nu" id="nu">
-                    <label for="nu">Nữ</label>
-                </div> -->
                 <input readonly type="text" name="ngaysinh" value="<?php echo $getsinhvien->GIOITINH == 1 ? "Nam" : "Nữ"; ?>">
             </div>
             <div class="input-profile">
                 <div>Địa chỉ</div>
-                <input type="text" name="diachi" value="<?php echo $getsinhvien->DIACHI; ?>">
+                <input type="text" readonly name="diachi" value="<?php echo $getsinhvien->DIACHI; ?>">
             </div>
             <div class="input-profile">
                 <div>Số điện thoại</div>
@@ -83,7 +70,7 @@
             ?>
             
             
-            <hr style="margin-top: 10px; width: 98%;">
+            <hr class="hr-left" style="margin-top: 10px; width: 98%;">
             <div class="button-update">
                 <!-- <input type="submit" value="CẬP NHẬT"> -->
                 <input class="changePassword" type="button" value="ĐỔI MẬT KHẨU">

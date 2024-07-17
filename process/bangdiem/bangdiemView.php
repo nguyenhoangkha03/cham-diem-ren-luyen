@@ -675,7 +675,6 @@ if(isset($_SESSION['BCH']) || isset($_SESSION['ADMIN'])){
                     </tr>
                     <tr>
                         <td>
-                            <p>2.2.3 Vi phạm nội quy trường học:(Những hành vi chưa đến mức bị xử lý kỷ luật)</p>
                             <p>- Không đeo bảng tên khi đên trường</p>
                             <p>- Trang phục không phù hợp khi đến trường</p>
                             <p>- Gây ôn ào, mất trật tự làm ảnh hưởng đến giờ học</p>
@@ -728,7 +727,10 @@ if(isset($_SESSION['BCH']) || isset($_SESSION['ADMIN'])){
                             <p>- Trong thời gian sinh viên bị kỷ luật mức khiển trách, khi đánh giá kết quả rèn luyện không được vượt quá loại khá.</p>
                             <p>- Trong thời gian sinh viên bị kỷ luật mức cảnh cáo, khi đánh giá kết quả rèn luyện không được vượt quá loại trung bình.</p>
                         </td>
-                        <td></td>
+                        <td>
+                            <p>Theo Điều 7</p>
+                            <p>của quy định</p>
+                        </td>
                         <td></td>
                         <td><input value="<?php echo $getdiemtcct != null ? $getdiemtcct[19]->TONGDIEMSV : ""; ?>"  class="sv-227" name="sv-227" type="number"></td>
                         <td><input value="<?php echo $getdiemtcct != null ? $getdiemtcct[19]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-227" name="lop-227" type="number"></td>

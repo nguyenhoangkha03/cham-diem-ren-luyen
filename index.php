@@ -41,52 +41,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="./images/logodoan.png" type="image/x-icon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.1.0-beta.1/css/select2.min.css" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
     <title>Đoàn Khoa Luật Dân Sự</title>
 </head>
 <body>
+    <marquee class="welcome">ĐÁNH GIÁ ĐIỂM RÈN LUYỆN TRỰC TUYẾN ĐOÀN KHOA LUẬT DÂN SỰ TRƯỜNG ĐẠI HỌC LUẬT TP HCM</marquee>
     <div class="top">
         <div class="top-logo">
-            <img class="logo" src="./images/logotruong.png" alt="">
+            <img class="logo logo-school" src="./images/logotruong.png" alt="">
             <img class="logo" src="./images/logodoan.png" alt="">
         </div>
         <div class="top-title">
             <div>ĐOÀN TRƯỜNG ĐẠI HỌC LUẬT TP. HCM</div>
             <div>BAN CHẤP HÀNH ĐOÀN KHOA LUẬT DÂN SỰ</div>
-            <div>PHIẾU ĐÁNH GIÁ ĐIỂM RÈN LUYỆN TRỰC TUYẾN</div>
         </div>
     </div>
-    <div style="display: flex; flex-direction: row; justify-content: center; background-color: white;">
+    <div class="menu-container">
         <div class="menu">
             <?php 
                 if(isset($_SESSION['ADMIN']) || isset($_SESSION['BCH'])){
             ?>
                     <div class="list-class">
-                        <i class="fas fa-list"></i>
+                        <div>
+                            <i class="fas fa-list"></i>
+                        </div>
                         <div class="name-menu">Lớp</div>
                     </div>
             <?php
                 }
             ?>
             <div class="score-view">
-                <i class="fas fa-file"></i>
+                <div>
+                    <i class="fas fa-file"></i>
+                </div>
                 <div class="name-menu">Chấm Điểm Rèn Luyện</div>
             </div>
             <div class="bch-view">
-                <i class="fas fa-star"></i>
+                <div>
+                    <i class="fas fa-star"></i>
+                </div>
                 <div class="name-menu">Ban Chấp Hành</div>
             </div>
             <div class="vbhd-view">
-                <i class="fas fa-camera"></i>
+                <div>
+                    <i class="fas fa-camera"></i>
+                </div>
                 <div class="name-menu">Văn Bản Hoạt Động</div>
             </div>
             <?php 
                 if(isset($_SESSION['ADMIN'])){
             ?>
                     <div class="taikhoan-view">
-                        <i class="fas fa-user"></i>
+                        <div>
+                            <i class="fas fa-user"></i>
+                        </div>
                         <div class="name-menu">Cấp Phát Tài Khoản</div>
                     </div>
             <?php
@@ -96,44 +110,51 @@
                 <?php 
                     if(isset($_SESSION['ADMIN'])){
                 ?>
-                        <img class="img-avatar" src="data:image/png;base64,<?php echo $getsinhvien->HINHANH;  ?>" alt="">
+                        <div>
+                            <img class="img-avatar" src="data:image/png;base64,<?php echo $getsinhvien->HINHANH;  ?>" alt="">
+                        </div>
                         <div class="name-menu"><?php echo $getsinhvien->HOTEN; ?></div>
                 <?php
                     }
                     else if(isset($_SESSION['BCH'])){
                 ?>
-                        <img class="img-avatar" src="data:image/png;base64,<?php echo $getsinhvien->HINHANH;  ?>" alt="">
+                        <div>
+                            <img class="img-avatar" src="data:image/png;base64,<?php echo $getsinhvien->HINHANH;  ?>" alt="">
+                        </div>
                         <div class="name-menu"><?php echo $getsinhvien->HOTEN; ?></div>
                 <?php
                     }else if(isset($_SESSION['STUDENT'])){
                 ?>
-                        <img class="img-avatar" src="data:image/png;base64,<?php echo $getsinhvien->HINHANH;  ?>" alt="">
+                        <div>
+                            <img class="img-avatar" src="data:image/png;base64,<?php echo $getsinhvien->HINHANH;  ?>" alt="">
+                        </div>
                         <div class="name-menu"><?php echo $getsinhvien->HOTEN; ?></div>
                 <?php
                     }else if(isset($_SESSION['BCS'])){
                 ?>
-                        <img class="img-avatar" src="data:image/png;base64,<?php echo $getsinhvien->HINHANH;  ?>" alt="">
+                        <div>
+                            <img class="img-avatar" src="data:image/png;base64,<?php echo $getsinhvien->HINHANH;  ?>" alt="">
+                        </div>
                         <div class="name-menu"><?php echo $getsinhvien->HOTEN; ?></div>
                 <?php
                     }else{
                 ?>
-                        <i class="fas fa-user-tie"></i>
-                        <div class="name-menu">Tài khoản</div>
+                        <div class="setting-default">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="name-menu setting-default">Tài khoản</div>
                 <?php
                     }
                 ?>
             </div>
         </div>
     </div>
-    <div class="body">
-        <!-- <div id="wordFrameContainer" style="overflow-x: hidden;">
-            <iframe id="wordFrame" style="width: 100%; height: 800px; border: 1px solid #ccc;" src="" allow="autoplay"></iframe>
-        </div> -->
+    <div class="body" style="background-color: aliceblue;">
         <?php 
             require './center.php';   
         ?>
     </div>
-    <div class="bottom" style="height: 50px;">
+    <div class="bottom" style="background-color: aliceblue;">
         
     </div>
     <!-- script -->

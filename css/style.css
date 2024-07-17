@@ -1,7 +1,8 @@
 html,
 body {
-	height: 100%;
+	/* height: 100%; */
 	font-family: "Nunito Sans", sans-serif;
+	/* font-family: 'Montserrat', sans-serif; */
 	-webkit-font-smoothing: antialiased;
     background-color: aliceblue;
 }
@@ -13,6 +14,14 @@ body {
 
 a {
     text-decoration: none;
+}
+
+.welcome {
+    color: #2b97a9;
+    font-weight: bold;
+    padding: 10px 0 10px;
+    background-color: white;
+    font-family: 'Montserrat', sans-serif;
 }
 
 .fa-instagram {
@@ -34,24 +43,15 @@ a {
 }
 
 .top {
-    /* display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center; */
-
-    background-color: lightblue;
+    background-color: #2db5cd;
     -webkit-user-select: none; 
     -moz-user-select: none; 
     -ms-user-select: none; 
     user-select: none; 
 
-    /* background: #5399c7;
-    background: -webkit-linear-gradient(-135deg, #5399c7, #41d0bf);
-    background: -o-linear-gradient(-135deg, #5399c7, #41d0bf);
-    background: -moz-linear-gradient(-135deg, #5399c7, #41d0bf);
-    background: linear-gradient(-135deg, #5399c7, #41d0bf); */
-
-    color: blue;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    padding: 10px 0;
 }
 
 .top-logo {
@@ -63,11 +63,13 @@ a {
 
 .logo {
     width: 60px;
-    height: 60px;
-    /* background-color: rgb(104, 253, 228);
-    border: 1px solid rgb(209, 209, 209);
-    border-radius: 30px;
-    object-fit: contain; */
+    height: auto;
+    cursor: pointer;
+}
+
+.logo-school {
+    width: 70px;
+    height: auto;
 }
 
 .left-logo img {
@@ -90,42 +92,11 @@ a {
     font-weight: 400;
 }
 
-.menu {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    width: 800px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    padding: 20px 100px;
-    border-radius: 10px;
-}
-
-.list-class,
-.score-view,
-.bch-view,
-.vbhd-view,
-.taikhoan-view,
-.profile {
-    background-color: yellow;
-    width: 150px;
-    /*  height: 150px; */
-    padding: 20px 10px;
-    border: 1px solid rgb(218, 218, 218);
-    box-shadow: 0px 0px 2px 0px rgba(0, 0, 0, 0.3);
-    border-radius: 5px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.menu-container {
+    display: flex; 
+    flex-direction: row; 
+    justify-content: center; 
     background-color: white;
-    cursor: pointer;
-
-    -webkit-user-select: none; 
-    -moz-user-select: none; 
-    -ms-user-select: none; 
-    user-select: none; 
 }
 
 .list-class:hover,
@@ -135,7 +106,7 @@ a {
 .taikhoan-view:hover,
 .profile:hover {
     color: white;
-    background-color: lightblue;
+    background-color: #2db5cd;
 }
 
 .list-class i,
@@ -160,7 +131,8 @@ a {
 }
 
 .body {
-    padding: 0 10%;
+    padding: 0 10% 30px 10%;
+    background-color: aliceblue;
 }
 
 /* table */
@@ -1590,4 +1562,99 @@ hr {
     margin-top: 20px;
     background-color: #00a181;
     padding: 20px;
+}
+
+/* Testimonial CSS */
+
+.testimonial {
+    position: relative;
+    margin: 0 0;
+    padding: 10px 0;
+    background: #2b97a9;
+    display: flex;
+    justify-content: center;
+}
+
+.testimonial .container {
+    max-width: 900px;
+}
+
+.testimonial .testimonial-icon {
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.testimonial .testimonial-icon i {
+    font-size: 60px;
+    color: rgba(256, 256, 256, .5);
+}
+
+.testimonial .testimonial-item {
+    position: relative;
+    margin: 0 15px;
+    text-align: center;
+}
+
+.testimonial .testimonial-img {
+    position: relative;
+    margin-bottom: 15px;
+    z-index: 1;
+}
+
+.testimonial .testimonial-item img {
+    margin: 0 auto;
+    width: 100px;
+    padding: 10px;
+    border: 5px dotted #ffffff;
+    border-radius: 100px;
+}
+
+.testimonial .testimonial-text {
+    position: relative;
+    margin-top: -70px;
+    padding: 65px 35px 30px 35px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 500px;
+}
+
+.testimonial .testimonial-item p {
+    font-size: 18px;
+    font-style: italic;
+}
+
+.testimonial .testimonial-text h3 {
+    color: #2b97a9;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.testimonial .testimonial-text h4 {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.testimonial .owl-dots {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.testimonial .owl-dot {
+    display: inline-block;
+    margin: 0 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(256, 256, 256, .5);
+}
+
+.testimonial .owl-dot.active {
+    background: #ffffff;
+}
+
+/* res */
+.show {
+    display: none;
 }
