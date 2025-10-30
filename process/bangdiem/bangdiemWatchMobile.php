@@ -1,0 +1,859 @@
+<?php 
+    if(!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH']) && !isset($_SESSION['BCS']) && !isset($_SESSION['STUDENT'])){
+        echo '<script>window.location.href = "./login/index.php";</script>';
+    }
+
+    require './database/bangdiemCls.php';
+    require './database/diemtcCls.php';
+    require './database/diemtcctCls.php';
+    $bangdiem = new Bangdiem();
+    $diemtc = new DiemTC();
+    $diemtcct = new DiemTCCT();
+
+    if(isset($_GET['hocky'])){
+        $hocky = $_GET['hocky'];
+        $namhoc = $_GET['namhoc'];
+
+        $getdiemofsv = $bangdiem->BangdiemGetbyIdSVAndNHAndHK($getsinhvien->ID_SV, $namhoc, $hocky);
+        $getsv = $sinhvien->SinhVienGetById($getdiemofsv->ID_SV);
+        if($getdiemofsv != null){
+            $getdiemtc = $diemtc->DiemTCGetbyIdBD($getdiemofsv->ID_BD);
+            $getdiemtcct = $diemtcct->DiemTCCTGetbyIdBD($getdiemofsv->ID_BD);
+        }
+    }
+    else{
+        $idbd = $_GET['idbd'];
+    
+        $getdiemofsv = $bangdiem->BangdiemGetbyId($idbd);
+        $getsv = $sinhvien->SinhVienGetById($getdiemofsv->ID_SV);
+        if($getdiemofsv != null){
+            $getdiemtc = $diemtc->DiemTCGetbyIdBD($getdiemofsv->ID_BD);
+            $getdiemtcct = $diemtcct->DiemTCCTGetbyIdBD($getdiemofsv->ID_BD);
+        }
+    }
+?>
+<div class="get-sv" value="<?php echo $getsinhvien != null ? $getsinhvien->ID_SV : ""; ?>"></div>
+<div class="address-profile" style="margin-bottom: 40px;">
+    <div>CHI TIẾT BẢNG ĐIỂM CỦA SINH VIÊN : <?php echo $getsv->MASOSV . " - " . $getsv->HOTEN; ?></div>
+</div>
+<div style="margin-right: 10px;" class="previous" onclick="window.location.href='index.php?request=<?php echo isset($_GET['hocky']) ? 'scoreViewMobile' : 'scoreOfSV'; ?>&idsv=<?php echo $getdiemofsv->ID_SV; ?>&hocky=<?php echo $getdiemofsv->HOCKY; ?>&namhoc=<?php echo $getdiemofsv->NAMHOC; ?>';">
+    <img width="30px" src="./images/back.png" alt="">
+    Trở về
+</div>
+<form class="form-score" action="./process/bangdiem/bangdiemAct.php?reqact=chamdiem1&idsv=<?php echo $getsinhvien->ID_SV; ?>" method="POST" enctype="multipart/form-data">
+    <div class="score">
+        <?php 
+            if($getdiemofsv != null && $getdiemofsv->TONGDIEMSV != null && $getdiemofsv->TONGDIEMLOP == null && $getdiemofsv->TONGDIEMKHOA == null){
+        ?>
+            <div class="raise-tb">Sinh viên đã hoàn thành</div>
+        <?php
+            }
+            if($getdiemofsv != null && $getdiemofsv->TONGDIEMLOP != null  && $getdiemofsv->TONGDIEMKHOA == null){
+        ?>
+            <div class="raise-tb">Lớp đã hoàn thành</div>
+        <?php
+            }
+            if($getdiemofsv != null && $getdiemofsv->TONGDIEMLOP != null && $getdiemofsv->TONGDIEMKHOA != null){
+        ?>
+            <div class="raise-tb">Khoa đã hoàn thành</div>
+        <?php
+            }
+        ?>
+        <div class="score-top" style="text-align: center; margin-right: 10px;">
+            CHI TIẾT BẢNG ĐIỂM
+            <div>HỌC KỲ <?php echo $getdiemofsv->HOCKY; ?></div>
+            <div>NĂM HỌC <?php echo $getdiemofsv->NAMHOC; ?></div>
+        </div>
+        <hr style="width: 100%;">
+        <div class="score-body">
+            <div class="div-title">1. Đánh giá về ý thức tham gia học tập</div>
+            <div class="div-title">1.1 Điểm cộng (+20 điểm tối đa)</div>
+            <div class="div-body">1.1.1 Đi học chuyên cần, đúng giờ, nghiêm túc trong giờ học; chuẩn bị bài tốt, đóng góp ý kiên xây dựng bài, thảo luận nhóm; đánh giá của lớp về tinh thần vượt khó, phấn đấu vươn lên trong học tập (5 điểm tối đa)</div>
+            <div class="div-input">
+                Sinh viên <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[0]->TONGDIEMSV : ""; ?>" class="sv-111" name="sv-111" type="number">
+                Lớp <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[0]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-111" name="lop-111" type="number">
+                Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[0]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-111" name="khoa-111" type="number">
+            </div>
+            <div class="div-body">1.1.2 Thành viên các câu lạc bộ, đội nhóm về học thuật, nghiên cứu khoa học… </div>
+            <div class="div-body">- Thành viên (2 điểm)</div>
+            <div class="div-body">- Thành viên tích cực (4 điểm)</div>
+            <div class="div-input">
+                Sinh viên <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[1]->TONGDIEMSV : ""; ?>"  class="sv-112" name="sv-112" type="number">
+                Lớp <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[1]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-112" name="lop-112" type="number">
+                Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[1]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-112" name="khoa-112" type="number">
+            </div>
+            <div class="div-body">1.1.3 Tham dự các buổi hội thảo, tọa đàm, báo cáo chuyên đề, huấn luyện kỹ năng, khảo sát đánh giá, sinh hoạt, giao lưu, trao đổi… về học tập, nghiên cứu khoa học; các cuộc thi về học thuật 
+            (có danh sách đăng kí, danh sách triệu tập tham gia,…và được BTC đề xuất cộng điểm) (2 điểm/lần)</div>
+            <div class="div-input">
+                Sinh viên <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[2]->TONGDIEMSV : ""; ?>"  name="sv-113" class="sv-113" type="number">
+                Lớp <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[2]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  name="lop-113" class="lop-113" type="number">
+                Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[2]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> name="khoa-113" class="khoa-113" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi test">
+                            <input type="file" name="files113[]" accept="image/*" multiple id="file113">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-113"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[2]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>
+            </div>
+            <div class="div-body">1.1.4 Tham gia các cuộc thi học thuật trong và ngoài trường (dự thi, được BTC xác nhận).</div>
+            <div class="div-body">- Cấp trường (4 điểm)</div>
+            <div class="div-body">- Cấp khoa/ngoài trường (3 điểm)</div>
+            <div class="div-body">- Cấp chi/lớp (2 điểm)</div>
+            <div class="div-input">
+                Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[3]->TONGDIEMSV : ""; ?>"  class="sv-114" type="number" name="sv-114" id="">
+                Lớp <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[3]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-114" type="number" name="lop-114" id="">
+                Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[3]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-114" type="number" name="khoa-114" id="">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files114[]" accept="image/*" multiple id="file114">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-114"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[3]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>   
+            </div>
+            <div class="div-body">1.1.5 Thành viên đội tuyển học thuật, thanh viên BTC các cuộc thi học thuật trong trường (5 điểm/lần).</div>
+            <div class="div-input">
+                Sinh viên <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[4]->TONGDIEMSV : ""; ?>"  class="sv-115" name="sv-115" type="number">
+                Lớp    <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[4]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-115" name="lop-115" type="number">
+                Khoa    <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[4]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-115" name="khoa-115" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files115[]" accept="image/*" multiple id="file115">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-115"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[4]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>  
+            </div>
+            <div class="div-body">
+                1.1.6 Đạt giải cuộc thi học thuật:
+            </div>
+            <div class="div-body">- Cấp thành và tương đương (8 điểm/giải)</div>
+            <div class="div-body">- Cấp trường (6 điểm/giải)</div>
+            <div class="div-body">- Cấp khoa/ngoài trường (4 điểm/giải)</div>
+            <div class="div-input">
+                Sinh viên <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[5]->TONGDIEMSV : ""; ?>"  class="sv-116" name="sv-116" type="number">
+                Lớp <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[5]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-116" name="lop-116" type="number">
+                Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[5]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-116" name="khoa-116" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files116[]" accept="image/*" multiple id="file116">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-116"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[5]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?> 
+            </div>
+            <div class="div-body">1.1.7 Thực hiện nghiên cứu khoa học:</div>
+            <div class="div-body">- Hoàn thành đề cương đề tài (3 điểm)</div>
+            <div class="div-body">- Bảo vệ đề tài đề cấp khoa (5 điểm)</div>
+            <div class="div-body">- Bảo vệ đề tài cấp trường (8 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[6]->TONGDIEMSV : ""; ?>"  class="sv-117" name="sv-117" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[6]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-117" name="lop-117" type="number">
+            Khoa<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[6]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-117" name="khoa-117" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files117[]" accept="image/*" multiple id="file117">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-117"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[6]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>
+            </div>
+            <div class="div-body">1.1.8 Có bài viết được đăng báo, tạp chí KHPL, kỷ yếu  hội nghị, hội thảo, tham luận, báo cáo chuyên đề liên quan đến hoạt động học thuật (5 điểm/bài)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[7]->TONGDIEMSV : ""; ?>"  class="sv-118" name="sv-118" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[7]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  name="lop-118" class="lop-118" type="number">
+            Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[7]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> name="khoa-118" class="khoa-118" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files118[]" accept="image/*" multiple id="file118">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-118"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[7]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>
+            </div>
+            <div class="div-body">1.1.9 Kết quả học tập: (Thang điểm 4)</div>
+            <div class="div-body">- Khá (3 điểm)</div>
+            <div class="div-body">- Giỏi (5 điểm)</div>
+            <div class="div-body">- Xuất sắc (8 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[8]->TONGDIEMSV : ""; ?>"  class="sv-119" name="sv-119" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[8]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  name="lop-119" class="lop-119" type="number">
+            Khoa<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[8]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> name="khoa-119" class="khoa-119" type="number">
+            </div>
+            <div class="div-title">1.2 Điểm trừ (- 20 điểm tối đa)</div>
+            <div class="div-body">1.2.1 Bị xử lý kỷ luật trong các kỳ thi kết thúc học phần:</div>
+            <div class="div-body">- Khiển trách (-10 điểm)</div>
+            <div class="div-body">- Cảnh cáo (-15 điểm)</div>
+            <div class="div-body">- Đình chỉ thi (-20 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[9]->TONGDIEMSV : ""; ?>"  class="sv-121" name="sv-121" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[9]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  name="lop-121" class="lop-121" type="number">
+            Khoa<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[9]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> name="khoa-121" class="khoa-121" type="number">
+            </div>
+            <div class="div-body">1.2.2 Có hành vi gây ảnh hưởng xấu đến công tác tổ chức các hoạt động học thuật, học tập. (Tùy vào mức độ gây ảnh hưởng, BTC các hoạt động đề xuất điểm trừ) (-10 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[10]->TONGDIEMSV : ""; ?>"  class="sv-122" name="sv-122" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[10]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> name="lop-122" class="lop-122" type="number">
+            Khoa<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[10]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> name="khoa-122" class="khoa-122" type="number">
+            </div>
+            <div class="div-title">TỔNG ĐIỂM PHẦN 1 (20 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[0]->TONGDIEMSV : ""; ?>"  readonly class="sv-1" name="sv-1"  type="number">
+            Lớp<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[0]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  readonly class="lop-1" name="lop-1" type="number">
+            Khoa<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[0]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> readonly class="khoa-1" name="khoa-1" type="number">
+            </div>
+            <div class="div-title">2. Đánh giá về ý thức chấp hành nội quy, quy chế, quy định</div>
+            <div class="div-title">2.1 Điểm cộng (+25 điểm tối đa)</div>
+            <div class="div-body">2.1.1 Ý thức chấp hành các văn bản chỉ đạo của ngành, của cơ quan chỉ đạo cấp trên được thực hiện trong cơ sở giáo dục đại học, các quy định, nội quy, quy chế trong nhà trường (5 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[11]->TONGDIEMSV : ""; ?>"  class="sv-211" name="sv-211" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[11]->TONGDIEMLOP : ""; ?>"  <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-211" name="lop-211" type="number">
+            Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[11]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-211" name="khoa-211" type="number">
+            </div>
+            <div class="div-body">2.1.2 Tham gia các buổi sinh hoạt lớp, chi đoàn, chi hội, các hoạt động được triệu tập (20 điểm tối đa): </div>
+            <div class="div-body">- Buổi sinh hoạt lớp (3điểm/lần):</div>
+            <div class="div-body">- Sinh hoạt Chi đoàn, Chi hội (3điểm/lần):</div>
+            <div class="div-body">- Sinh hoạt chính trị, Sinh hoạt Chi đoàn chủ điểm (3điểm/lần):</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[12]->TONGDIEMSV : ""; ?>"  class="sv-212" name="sv-212" type="number"></td>
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[12]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-212" name="lop-212" type="number"></td>
+            Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[12]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-212" name="khoa-212" type="number"></td>
+            </div>
+            <div class="div-title">2.2 Điểm trừ (-25 điểm tối đa)</div>
+            <div class="div-body">2.2.1 Không khai thông tin ngoại trú theo quy định (-10 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[13]->TONGDIEMSV : ""; ?>"  class="sv-221" name="sv-221" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[13]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-221" name="lop-221" type="number">
+            Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[13]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-221" name="khoa-221" type="number">
+            </div>
+            <div class="div-body">2.2.2 Vi phạm các quy định về an toàn giao thông (-10 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[14]->TONGDIEMSV : ""; ?>"  class="sv-222" name="sv-222" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[14]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-222" name="lop-222" type="number">
+            Khoa   <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[14]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-222" name="khoa-222" type="number">
+            </div>
+            <div class="div-body">2.2.3 Vi phạm nội quy trường học:(Những hành vi chưa đến mức bị xử lý kỷ luật)</div>
+            <div class="div-body">- Không đeo bảng tên khi đên trường (-3 điểm/lần)</div>
+            <div class="div-body">- Trang phục không phù hợp khi đến trường (-5 điểm/lần)</div>
+            <div class="div-body">- Gây ôn ào, mất trật tự làm ảnh hưởng đến giờ học (-5 điểm/lần)</div>
+            <div class="div-body">- Uống rượu, Hút thuốc lá trong khuôn viên trường (-5 điểm/lần)</div>
+            <div class="div-body">- Làm bẩn, mất vệ sinh dưới mọi hình thức, lên các trang thiết bị như: bàn, ghế, bảng viết, màn chiếu, trường, sàn, cửa…; (-5 điểm/lần)</div>
+            <div class="div-body">- Tự ý di chuyển trang thiết bị, tài sản ra khỏi vị trí đã sắp xếp, lắp đặt trong phòng. Đứng lên bàn ghế, leo trèo hoặc ngồi trên lan can, khung cửa sổ; (-10 điểm/lần)</div>
+            <div class="div-body">- Sao in và phát hành các loại giáo trình, tài liệu học tập trái với các quy định của Nhà trường.(chưa đến mức bị xử lý kỷ luật) (-20 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[15]->TONGDIEMSV : ""; ?>"  class="sv-223" name="sv-223" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[15]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-223" name="lop-223" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[15]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-223" name="khoa-223" type="number">
+            </div>
+            <div class="div-body">2.2.4 Vi phạm nội quy thư viện ở mức độ: Nhắc nhở, phê bình, khóa thẻ thư viện... (-5 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[16]->TONGDIEMSV : ""; ?>"  class="sv-224" name="sv-224" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[16]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-224" name="lop-224" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[16]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-224" name="khoa-224" type="number">
+            </div>
+            <div class="div-body">2.2.5 Không tham gia các buổi sinh hoạt lớp, chi đoàn, chi hội; các buổi phân công trực do Khoa, lớp phân công… (-3 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[17]->TONGDIEMSV : ""; ?>"  class="sv-225" name="sv-225" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[17]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-225" name="lop-225" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[17]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-225" name="khoa-225" type="number">
+            </div>
+            <div class="div-body">2.2.6 Không tham gia các buổi sinh hoạt được Nhà trường, Đoàn trường, Hội sinh viên triệu tập (-5 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[18]->TONGDIEMSV : ""; ?>"  class="sv-226" name="sv-226" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[18]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-226" name="lop-226" type="number">
+            Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[18]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-226" name="khoa-226" type="number">
+            </div>
+            <div class="div-body">2.2.7</div>
+            <div class="div-body">
+                - Trong thời gian sinh viên bị kỷ luật mức khiển trách, khi đánh giá kết quả rèn luyện không được vượt quá loại khá.
+            </div>
+            <div class="div-body">
+                - Trong thời gian sinh viên bị kỷ luật mức cảnh cáo, khi đánh giá kết quả rèn luyện không được vượt quá loại trung bình.
+            </div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[19]->TONGDIEMSV : ""; ?>"  class="sv-227" name="sv-227" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[19]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-227" name="lop-227" type="number">
+            Khoa   <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[19]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-227" name="khoa-227" type="number">
+            </div>
+            <div class="div-title">TỔNG ĐIỂM PHẦN 2 (25 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[1]->TONGDIEMSV : ""; ?>"  readonly class="sv-2" name="sv-2" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[1]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  readonly class="lop-2" name="lop-2" type="number">
+            Khoa   <input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[1]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> readonly class="khoa-2" name="khoa-2" type="number">
+            </div>
+            <div class="div-title">3. Đánh giá về ý thức tham gia các hoạt động chính trị, xã hội, văn hóa, văn nghệ, thể thao, phòng chống tội phạm và các tệ nạn xã hội</div>
+            <div class="div-title">3.1 Điểm cộng (20 điểm tối đa)</div>
+            <div class="div-body"> 3.1.1 Thành viên các câu lạc bộ, đội nhóm văn hóa, văn nghệ, thể thao, tình nguyện, công tác xã hội.</div>
+            <div class="div-body">- Thành viên (2 điểm).</div>
+            <div class="div-body">- Thành viên tích cực (4 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[20]->TONGDIEMSV : ""; ?>"  class="sv-311" name="sv-311" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[20]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-311" name="lop-311" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[20]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-311" name="khoa-311" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files311[]" accept="image/*" multiple id="file311">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-311"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[20]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>
+            </div>
+            <div class="div-body">3.1.2 Tham dự (cỗ vũ, cổ động…) các hoạt động rèn luyện về chính trị, xã hội, văn hóa, văn nghệ, thể thao. (Theo chương trình được duyệt và BTC đề xuất cộng điểm) (2 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[21]->TONGDIEMSV : ""; ?>"  class="sv-312" name="sv-312" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[21]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-312" name="lop-312" type="number">
+            Khoa   <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[21]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-312" name="khoa-312" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files312[]" accept="image/*" multiple id="file312">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-312"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[21]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>
+            </div>
+            <div class="div-body">3.1.3 Tham gia (thí sinh, vận động viên,…) các hoạt động rèn luyện về chính trị, xã hội, văn hóa, văn nghệ, thể thao… (3 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[22]->TONGDIEMSV : ""; ?>"  class="sv-313" name="sv-313" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[22]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?>  class="lop-313" name="lop-313" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[22]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-313" name="khoa-313" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files313[]" accept="image/*" multiple id="file313">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-313"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[22]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>   
+            </div>
+            <div class="div-body">3.1.4 Thành viên đội tuyển, thanh viên BTC các cuộc thi, các giải phong trào hoạt động văn hóa, văn nghệ, thể thao, phòng chống tội phạm và các tệ nạn xã hội:</div>
+            <div class="div-body">- Thành viên đội tuyển các cuộc thi (4 điểm/lần)</div>
+            <div class="div-body">- Thành viên BTC các hoạt động cấp lớp (3 điểm/lần)</div>
+            <div class="div-body">- Thành viên BTC các hoạt động cấp khoa, cấp trường trở lên diễn ra trong ngày/ngắn ngày (4 điểm/lần)</div>
+            <div class="div-body">- Thành viên BTC các hoạt động cấp khoa, cấp trường trở lên, diễn ra nhiều ngày (5 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[23]->TONGDIEMSV : ""; ?>" class="sv-314" name="sv-314" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[23]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-314" name="lop-314" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[23]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-314" name="khoa-314" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files314[]" accept="image/*" multiple id="file314">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-314"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[23]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>       
+            </div>
+            <div class="div-body">3.1.5 Đạt giải các cuộc thi, các giải hoạt động văn hóa, văn nghệ, thể thao:</div>
+            <div class="div-body">- Cấp thành và tương đương (8 điểm/giải)</div>
+            <div class="div-body">- Cấp Trường (6 điểm/giải)</div>
+            <div class="div-body">- Cấp khoa/ngoài trường (4 điểm/giải)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[24]->TONGDIEMSV : ""; ?>" class="sv-315" name="sv-315" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[24]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-315" name="lop-315" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[24]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-315" name="khoa-315" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files315[]" accept="image/*" multiple id="file315">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-315"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[24]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>      
+            </div>
+            <div class="div-body">3.1.6 Tham gia tuyên truyền, phòng chống tội phạm và các tệ nạn xã hội. (Thành viên các đội, nhóm tuyên truyền có kế hoạch hoạt động cụ thể được đơn vị quản lý xét duyệt) (5 điểm/lần) </div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[25]->TONGDIEMSV : ""; ?>" class="sv-316" name="sv-316" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[25]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-316" name="lop-316" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[25]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-316" name="khoa-316" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files316[]" accept="image/*" multiple id="file316">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-316"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[25]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>  
+            </div>
+            <div class="div-title">3.2 Điểm trừ (-20 điểm tối đa)</div>
+            <div class="div-body">3.2.1 Đăng ký tham gia, dự thi các hoạt động rèn luyện về chính trị, xã hội, văn hóa, văn nghệ, thể thao, nhưng tự ý bỏ cuộc (không có lý do) (-4 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[26]->TONGDIEMSV : ""; ?>" class="sv-321" name="sv-321" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[26]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-321" name="lop-321" type="number">
+            Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[26]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-321" name="khoa-321" type="number">
+            </div>
+            <div class="div-body">3.2.2 Có hành vi gây ảnh hưởng xấu đến công tác tổ chức các hoạt động (tùy vào mức độ gây ảnh hưởng, BTC các hoạt động đề xuất điểm trừ) (-6 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[27]->TONGDIEMSV : ""; ?>" class="sv-322" name="sv-322" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[27]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-322" name="lop-322" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[27]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-322" name="khoa-322" type="number">
+            </div>
+            <div class="div-title">TỔNG ĐIỂM PHẦN 3 (20 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[2]->TONGDIEMSV : ""; ?>" readonly class="sv-3" name="sv-3" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[2]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> readonly class="lop-3" name="lop-3" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[2]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> readonly class="khoa-3" name="khoa-3" type="number">
+            </div>
+            <div class="div-title">4. Đánh giá về ý thức công dân trong quan hệ cộng đồng</div>
+            <div class="div-title">4.1 Điểm cộng (25 điểm tối đa)</div>
+            <div class="div-body">4.1.1 Chấp hành và tham gia tuyên truyền các chủ trương của Đảng, chính sách, pháp luật của Nhà nước trong cộng đồng (5 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[28]->TONGDIEMSV : ""; ?>" class="sv-411" name="sv-411" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[28]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-411" name="lop-411" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[28]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-411" name="khoa-411" type="number">
+            </div>
+            <div class="div-body">4.1.2 Nhận thức về các chủ trương của Đảng, chính sách, pháp luật của Nhà nước (10 điểm tối đa):</div>
+            <div class="div-body">- Kết quả bài thu hoạch tuần công dân sinh viên (điểm bài viết):</div>
+            <div class="div-body">- Học tập Nghị quyết của Đảng, Đoàn (2 điểm/lần):</div>
+            <div class="div-body">- 6 bài lý luận chính trị, 6 bài LLCT online (2 điểm/lần):</div>
+            <div class="div-body">- Đăng ký thực hiện Phong cách Sinh viên Luật (2 điểm):</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[29]->TONGDIEMSV : ""; ?>" class="sv-412" name="sv-412" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[29]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-412" name="lop-412" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[29]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-412" name="khoa-412" type="number">
+            </div>
+            <div class="div-body">4.1.3 Tham gia các hoạt động tình nguyện, công tác xã hội cấp lớp, Khoa, Câu lạc bộ đội nhóm, cấp trường (10 điểm tối đa):</div>
+            <div class="div-body">- Cấp trường: 10điểm/lần</div>
+            <div class="div-body">- Cấp khoa: 5điểm/lần</div>
+            <div class="div-body">- Cấp lớp: 3điểm/lần</div>
+            <div class="div-body">- Ngoài trường: 2điểm/lần</div>
+            <div class="div-body">- Quyên góp, hội thu cho các hoạt động tình nguyện, công tác xã hội (có kế hoạch hoạt động cụ thể được đơn vị quản lý xét duyệt): 2điểm/lần</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[30]->TONGDIEMSV : ""; ?>" class="sv-413" name="sv-413" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[30]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-413" name="lop-413" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[30]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-413" name="khoa-413" type="number">
+            </div>
+            <div class="div-body">4.1.4 Hoạt động giúp người, cứu người: Hiến máu nhân đạo; các hoạt động giúp người cứu người được tập thể lớp, các tổ chức đoàn thể trong và ngoài trường công nhận… (5 điểm/lần)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[31]->TONGDIEMSV : ""; ?>" class="sv-414" name="sv-414" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[31]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-414" name="lop-414" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[31]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-414" name="khoa-414" type="number">
+            </div>
+            <div class="div-body">4.1.5 Các hoạt động sinh viên tham gia hỗ trợ công tác của nhà trường (10 điểm tối đa):</div>
+            <div class="div-body">- Công tác đảm bảo trật tự và an toàn giao thông sinh viên: 3điểm/lần</div>
+            <div class="div-body">- Hoạt động tư vấn tuyển sinh, hỗ trợ thí sinh nhập học: 3điểm/lần</div>
+            <div class="div-body">- Hoạt động hỗ trợ tổ chức các ngày lễ của trường: 3điểm/lần</div>
+            <div class="div-body">- Các hoạt động khác do Nhà trường cử: từ 3 – 5điểm/lần (tùy vào mức độ tham gia của sinh viên, BTC đề xuất mức điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[32]->TONGDIEMSV : ""; ?>" class="sv-415" name="sv-415" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[32]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-415" name="lop-415" type="number">
+            Khoa <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[32]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-415" name="khoa-415" type="number">
+            </div>
+            <div class="div-body">4.1.6 Tham gia các hoạt động xã hội, giúp người, cứu người  được biểu dương, khen thưởng:</div>
+            <div class="div-body">- Cấp Thành: 12điểm/gK</div>
+            <div class="div-body">- Cấp trường và tương đương: 8điểm/gK</div>
+            <div class="div-body">- Cấp xã, phường, thị trấn: 4điểm/gK</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[33]->TONGDIEMSV : ""; ?>" class="sv-416" name="sv-416" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[33]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> class="lop-416" name="lop-416" type="number">
+            Khoa   <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[33]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> class="khoa-416" name="khoa-416" type="number">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files416[]" accept="image/*" multiple id="file416">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-416"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[33]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </div>
+                <?php
+                    }
+                ?> 
+            </div>
+            <div class="div-title">TỔNG ĐIỂM PHẦN 4 (25 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[3]->TONGDIEMSV : ""; ?>" readonly class="sv-4" name="sv-4" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[3]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> readonly class="lop-4" name="lop-4" type="number">
+            Khoa   <input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[3]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> readonly class="khoa-4" name="khoa-4" type="number">
+            </div>
+            <div class="div-title">5. Đánh giá về ý thức và kết quả khi tham gia công tác cán bộ lớp, các đoàn thể, tổ chức trong trường hoặc sinh viên đạt được thành tích đặc biệt trong học tập, rèn luyện</div>
+            <div class="div-title">5.1 Điểm cộng (10 điểm tối đa)</div>
+            <div class="div-body">5.1.1 Thực hiện nhiệm vụ được phân công quản lý lớp, các tổ chức Đảng, Đoàn thanh niên, Hội sinh viên và các tổ chức khác trong trường.</div>
+            <div class="div-body">- Hoàn thành xuất sắc (10 điểm)</div>
+            <div class="div-body">- Hoàn thành tốt (7 điểm)</div>
+            <div class="div-body">- Hoàn thành (5 điểm)</div>
+            <div class="div-body">- Không hoàn thành (0 điểm)</div>
+            <div style="font-style: italic;" class="div-body">(CVHT, Khoa: đáng giá BCS lớp;  Các tổ chức Đảng, Đoàn thanh niên, Hội sinh viên: đánh giá cán bộ đoàn thể)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[34]->TONGDIEMSV : ""; ?>" type="number" class="sv-511" name="sv-511" id="">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[34]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> type="number" class="lop-511" name="lop-511" id="">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[34]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> type="number" class="khoa-511" name="khoa-511" id="">
+            </div>
+            <div class="div-body">5.1.2 Sinh viên là cộng tác viên (thường xuyên) của các đơn vị trong trường, tổ chức đoàn thể có nhiều đóng góp trong công tác. Được các đơn vị, tổ chức đoàn thể xác nhận đánh giá công nhận (5 điểm tối đa).</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[35]->TONGDIEMSV : ""; ?>" type="number" class="sv-512" name="sv-512" id="">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[35]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> type="number" class="lop-512" name="lop-512" id="">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[35]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> type="number" class="khoa-512" name="khoa-512" id="">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files512[]" accept="image/*" multiple id="file512">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-512"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[35]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>
+            </div>
+            <div class="div-title">5.2 Điểm thưởng (10 điểm tối đa)</div>
+            <div class="div-body">5.2.1 Sinh viên đạt giải thưởng hoặc có giấy khen trong học tập, nghiên cứu khoa học cấp trường và trên cấp trường (10 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[36]->TONGDIEMSV : ""; ?>" type="number" class="sv-513" name="sv-513" id="">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[36]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> type="number" class="lop-513" name="lop-513" id="">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[36]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> type="number" class="khoa-513" name="khoa-513" id="">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files513[]" accept="image/*" multiple id="file513">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-513"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[36]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?> 
+            </div>
+            <div class="div-body">5.2.2 Thành viên đội tuyển trường tham gia các cuộc thi, hội thi từ cấp tỉnh, thành phố trực thuộc trung ương trở lên đạt thành tích cao (Giải A, B, C, hoặc I, II, III, khuyến khích) (10 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[37]->TONGDIEMSV : ""; ?>" type="number" class="sv-514" name="sv-514" id="">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[37]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> type="number" class="lop-514" name="lop-514" id="">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[37]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> type="number" class="khoa-514" name="khoa-514" id="">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files514[]" accept="image/*" multiple id="file514">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-514"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[37]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?> 
+            </div>
+            <div class="div-body">5.2.3 Sinh viên đạt danh hiệu “Sinh viên 5 tốt”; “Thanh niên tiên tiến làm theo lời Bác” </div>
+            <div class="div-body">- Cấp trường (5 điểm)</div>
+            <div class="div-body">- Cấp Thành, cấp Trung ương (10 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[38]->TONGDIEMSV : ""; ?>" type="number" class="sv-515" name="sv-515" id="">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[38]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> type="number" class="lop-515" name="lop-515" id="">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[38]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> type="number" class="khoa-515" name="khoa-515" id="">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files515[]" accept="image/*" multiple id="file515">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-515"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[38]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>  
+            </div>
+            <div class="div-body">5.2.4 Sinh viên nhận giấy khen, bằng khen về công tác Đoàn Thanh niên, Hội Sinh viên, Hội Liên hiệp thanh niên.</div>
+            <div class="div-body">- Cấp trường (5 điểm)</div>
+            <div class="div-body">- Cấp Thành, cấp Trung ương (10 điểm)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[39]->TONGDIEMSV : ""; ?>" type="number" class="sv-516" name="sv-516" id="">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[39]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> type="number" class="lop-516" name="lop-516" id="">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[39]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> type="number" class="khoa-516" name="khoa-516" id="">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files516[]" accept="image/*" multiple id="file516">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-516"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[39]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>         
+            </div>
+            <div class="div-body">5.2.5 Tập thể lớp đạt danh hiệu trong công tác thi đua; Tập thể Chi đoàn, Chi hội, các CLB đội nhóm…nhận giấy khen, bằng khen về công tác Đoàn Thanh niên, Hội Sinh viên, Hội Liên hiệp thanh niên..</div>
+            <div class="div-body">- Cấp trường: 2 điểm/gK</div>
+            <div class="div-body">- Cấp Thành và Trung ương: 4 điểm/gK</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[40]->TONGDIEMSV : ""; ?>" type="number" class="sv-517" name="sv-517" id="">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[40]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> type="number" class="lop-517" name="lop-517" id="">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[40]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> type="number" class="khoa-517" name="khoa-517" id="">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi">
+                            <input type="file" name="files517[]" accept="image/*" multiple id="file517">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-517"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[40]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>        
+            </div>
+            <div class="div-body">5.2.6 Thành tích đặc biệt trong học tập, rèn luyện khác do Hội đồng đánh giá điểm rèn luyện cấp trường xem xét công nhận (10 điểm tối đa).</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[41]->TONGDIEMSV : ""; ?>" type="number" class="sv-518" name="sv-518" id="">
+            Lớp<input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[41]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> type="number" class="lop-518" name="lop-518" id="">
+            Khoa  <input disabled value="<?php echo $getdiemtcct != null ? $getdiemtcct[41]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> type="number" class="khoa-518" name="khoa-518" id="">
+            </div>
+            <div class="div-file">
+                <?php 
+                    if($getdiemofsv == null || $getdiemofsv->TONGDIEMSV == null){
+                ?>
+                        <div class="custom-file-input-multi"> 
+                            <input type="file" name="files518[]" accept="image/*" multiple id="file518">
+                            <label style="cursor: pointer;" for="file">Tải ảnh lên</label>
+                        </div>
+                        <div class="file-name-multi-518"></div>
+                <?php
+                    }
+                    else{
+                ?>
+                        <div value = "<?php echo $getdiemtcct[41]->ID_DTCCT; ?>" class="score-image">
+                            Ảnh đã tải lên
+                        </divv>
+                <?php
+                    }
+                ?>      
+            </div>
+            <div class="div-title">TỔNG ĐIỂM PHẦN 5 (10 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[4]->TONGDIEMSV : ""; ?>" readonly class="sv-5" name="sv-5" type="number">
+            Lớp<input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[4]->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> readonly class="lop-5" name="lop-5" type="number">
+            Khoa  <input disabled value="<?php echo $getdiemtc != null ? $getdiemtc[4]->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> readonly class="khoa-5" name="khoa-5" type="number">
+            </div>
+            <div class="div-title">TỔNG ĐIỂM PHẦN 1 + 2 + 3 + 4 + 5 (100 điểm tối đa)</div>
+            <div class="div-input">
+            Sinh viên<input disabled value="<?php echo $getdiemofsv != null ? $getdiemofsv->TONGDIEMSV : ""; ?>" readonly class="sv-tong" name="sv-tong" type="number">
+                Lớp<input disabled value="<?php echo $getdiemofsv != null ? $getdiemofsv->TONGDIEMLOP : ""; ?>" <?php echo (isset($_SESSION['STUDENT'])) ? "disabled" : ""; ?> readonly class="lop-tong" name="lop-tong" type="number">
+                Khoa  <input disabled value="<?php echo $getdiemofsv != null ? $getdiemofsv->TONGDIEMKHOA : ""; ?>" <?php echo (!isset($_SESSION['ADMIN']) && !isset($_SESSION['BCH'])) ? "disabled" : ""; ?> readonly class="khoa-tong" name="khoa-tong" type="number">
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="score-image-show">
+    <div>
+        <div class="title-show">Ảnh Đã Tải Lên</div>
+        <div class="exit-show">X</div>
+        <div class="body-show">
+            
+        </div>
+    </div>
+</div>
+
+<div class="overlay" onclick="closeImage()">
+    <img id="expandedImg">
+</div>

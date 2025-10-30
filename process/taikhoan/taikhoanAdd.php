@@ -47,11 +47,11 @@
             </div>
             <div class="input-class">
                 <div>Username</div>
-                <input type="text" name="username" placeholder="Nhập username" value="">
+                <input required type="text" name="username" placeholder="Nhập username" value="">
             </div>
             <div class="input-class">
                 <div>Password</div>
-                <input type="text" name="password" placeholder="Nhập password" value="">
+                <input required type="text" name="password" placeholder="Nhập password" value="">
             </div>     
         </div>
         <div class="add-right">

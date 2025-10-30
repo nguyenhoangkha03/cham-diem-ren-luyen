@@ -1,0 +1,79 @@
+.print-one {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.print-one p {
+    margin: 0;
+}
+
+.one-print-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.one-print-left img {
+    width: 50px;
+    margin-right: 10px;
+}
+
+.one-print-left div {
+    text-align: center;
+    font-weight: bold;
+}
+
+.one-print-right {
+    font-weight: bold;
+    text-align: center;
+}
+
+.print-two {
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.print-three {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+
+.table-print {
+    border: 1px solid black;
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.table-print th, tr td {
+    border: 1px solid black;
+    padding: 3px 0 3px 2px;
+}
+
+.table-print tr td:first-child {
+    text-align: center;
+}
+
+.table-print thead th:nth-child(7) {
+    width: 20%;
+}
+
+.print-five {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.print-six {
+    text-align: end;
+    font-style: italic;
+    margin-top: 100px;
+}

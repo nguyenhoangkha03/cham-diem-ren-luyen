@@ -6,7 +6,7 @@
     if(count($getminhchung) > 0){
         foreach($getminhchung as $mc){
 ?>
-            <img onclick="openImage('<?php echo $mc->FILE; ?>')" style="cursor: pointer;" width="33%" height="49%" src="data:image/png;base64,<?php echo $mc->FILE; ?>" alt="">
+            <img class="img-show" onclick="openImage('<?php echo $mc->FILE; ?>')" style="cursor: pointer;" width="33%" height="49%" src="data:image/png;base64,<?php echo $mc->FILE; ?>" alt="">
 <?php
         }
     }

@@ -1,25 +1,38 @@
 document.addEventListener("DOMContentLoaded", function(){
     var urlParams = new URLSearchParams(window.location.search);
     var requestValue = urlParams.get('request');
-    if(requestValue == 'scoreView' || requestValue == 'scoreWatch' || requestValue == 'managerScoreLop' || requestValue == 'managerScoreSV' || requestValue == 'bchMark' || requestValue == 'scoreOfSV' || requestValue == 'bcs-sinhvien' || requestValue == 'bcsMark'){
+    if(requestValue == 'scoreView' || requestValue == 'scoreWatch' || requestValue == 'scoreWatchMobile' || requestValue == 'managerScoreLop' || requestValue == 'managerScoreSV' || requestValue == 'bchMark' || requestValue == 'scoreOfSV' || requestValue == 'bcs-sinhvien' || requestValue == 'bcsMark' || requestValue == 'scoreViewMobile'){
         const View = document.querySelector('.score-view');
         View.style.color = 'white';
         View.style.backgroundColor = '#2db5cd';
+
+        const Title = document.querySelector('title');
+        Title.textContent = "Chấm Điểm Rèn Luyện";
     }
     else if(requestValue == 'bchView' || requestValue == 'bchAddNew' || requestValue == 'bchUpdate'){
         const View = document.querySelector('.bch-view');
         View.style.color = 'white';
         View.style.backgroundColor = '#2db5cd';
+
+        const Title = document.querySelector('title');
+        Title.textContent = "Ban Chấp Hành";
     }
     else if(requestValue == 'vbhdView'){
         const View = document.querySelector('.vbhd-view');
         View.style.color = 'white';
         View.style.backgroundColor = '#2db5cd';
+
+        const Title = document.querySelector('title');
+        Title.textContent = "Hoạt Động";
     }
     else if(requestValue == 'profile'){
         const View = document.querySelector('.profile');
         View.style.color = 'white';
         View.style.backgroundColor = '#2db5cd';
+
+        const Name = document.querySelector(".hoten");
+        const Title = document.querySelector('title');
+        Title.textContent = Name.value;
     }
     else if(requestValue == 'taikhoanView' || requestValue == 'taikhoanAdd' || requestValue == 'taikhoanUpdate'){
         const View = document.querySelector('.taikhoan-view');

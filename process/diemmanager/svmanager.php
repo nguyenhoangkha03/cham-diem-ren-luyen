@@ -28,8 +28,8 @@
                         Số lượng sinh viên : 
                         <span><?php echo count($list_sinhvien); ?></span>
                     </div>
-                    <div style="print-score">
-                        <img width="30px" src="./images/back.png" alt="">
+                    <div class="print-score" value = "<?php echo $idlop . " " . $hocky . " " . $namhoc; ?>">
+                        <img width="30px" src="./images/printer.png" alt="">
                         In bản điểm
                     </div>
                 </div>

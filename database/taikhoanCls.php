@@ -23,8 +23,9 @@
         }
 
         public function TaiKhoanAdd($username, $password, $ngaycap, $trangthai, $id_sv, $id_quyen) {
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
             $add = $this->connect->prepare("INSERT INTO taikhoan(USERNAME, PASSWORD, NGAYCAP, TRANGTHAI, ID_SV, ID_QUYEN) VALUES (?,?,?,?,?,?)");
-            $add->execute(array($username, $password, $ngaycap, $trangthai, $id_sv, $id_quyen));
+            $add->execute(array($username, $hashedPassword, $ngaycap, $trangthai, $id_sv, $id_quyen));
             
             return $add->rowCount();
         }
@@ -37,15 +38,36 @@
         }
 
         public function TaiKhoanUpdate($username, $password, $ngaycap, $trangthai, $id_sv, $id_quyen, $id_tk) {
+            // Chỉ băm password nếu password mới được cung cấp và chưa được băm
+            if (!empty($password) && !password_get_info($password)['algo']) {
+                $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            } else {
+                $hashedPassword = $password;
+            }
             $update = $this->connect->prepare("UPDATE taikhoan SET USERNAME = ?, PASSWORD = ?, NGAYCAP = ?, TRANGTHAI = ?, ID_SV = ?, ID_QUYEN = ? WHERE ID_TK = ?");
-            $update->execute(array($username, $password, $ngaycap, $trangthai, $id_sv, $id_quyen, $id_tk));
+            $update->execute(array($username, $hashedPassword, $ngaycap, $trangthai, $id_sv, $id_quyen, $id_tk));
+            
+            return $update->rowCount();
+        }
+
+        public function TaiKhoanLock($id_tk) {
+            $update = $this->connect->prepare("UPDATE taikhoan SET  TRANGTHAI = 0 WHERE ID_TK = ?");
+            $update->execute(array($id_tk));
+            
+            return $update->rowCount();
+        }
+
+        public function TaiKhoanUnLock($id_tk) {
+            $update = $this->connect->prepare("UPDATE taikhoan SET  TRANGTHAI = 1 WHERE ID_TK = ?");
+            $update->execute(array($id_tk));
             
             return $update->rowCount();
         }
 
         public function TaiKhoanUpdatePass($password, $id_tk) {
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
             $update = $this->connect->prepare("UPDATE taikhoan SET PASSWORD = ? WHERE ID_TK = ?");
-            $update->execute(array($password, $id_tk));
+            $update->execute(array($hashedPassword, $id_tk));
             
             return $update->rowCount();
         }
@@ -75,11 +97,18 @@
         }
 
         public function TaikhoanCheckLogin($username, $password){
-            $getTK = $this->connect->prepare("SELECT * FROM taikhoan WHERE BINARY USERNAME = ? AND BINARY PASSWORD = ?");
+            // Lấy tài khoản theo username
+            $getTK = $this->connect->prepare("SELECT * FROM taikhoan WHERE BINARY USERNAME = ?");
             $getTK->setFetchMode(PDO::FETCH_OBJ);
-            $getTK->execute(array($username, $password));
+            $getTK->execute(array($username));
+            $account = $getTK->fetch();
 
-            return $getTK->fetch();
+            // Kiểm tra password với password_verify
+            if ($account && password_verify($password, $account->PASSWORD)) {
+                return $account;
+            }
+
+            return null;
         }
     }
 ?>

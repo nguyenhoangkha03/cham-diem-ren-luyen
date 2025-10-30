@@ -78,11 +78,11 @@
             </div>
             <div class="input-class">
                 <div>Username</div>
-                <input type="text" name="username" placeholder="Nhập username" value="<?php echo $gettaikhoan->USERNAME; ?>">
+                <input required type="text" name="username" placeholder="Nhập username" value="<?php echo $gettaikhoan->USERNAME; ?>">
             </div>
             <div class="input-class">
                 <div>Password</div>
-                <input type="text" name="password" placeholder="Nhập password" value="<?php echo $gettaikhoan->PASSWORD; ?>">
+                <input required type="text" name="password" placeholder="Nhập password" value="<?php echo $gettaikhoan->PASSWORD; ?>">
             </div>              
         </div>
         <div class="add-right">

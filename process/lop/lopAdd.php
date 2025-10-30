@@ -18,15 +18,15 @@
             <hr>
             <div class="input-class">
                 <div>Tên lớp</div>
-                <input type="text" name="tenlop" placeholder="Nhập tên lớp" value="">
+                <input required type="text" name="tenlop" placeholder="Nhập tên lớp" value="">
             </div>
             <div class="input-class">
                 <div>Khóa học</div>
-                <input type="text" name="khoahoc" placeholder="Nhập khóa học" value="">
+                <input required type="text" name="khoahoc" placeholder="Nhập khóa học" value="">
             </div>
             <div class="input-class">
-                <div>Số lượng sinh viên</div>
-                <input type="text" name="soluongsinhvien" placeholder="Nhập số lượng sinh viên" value="">
+                <div>Số lượng sinh viên (dự kiến)</div>
+                <input required type="number" name="soluongsinhvien" placeholder="Nhập số lượng sinh viên" value="">
             </div>         
         </div>
         <div class="add-right">

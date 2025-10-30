@@ -225,7 +225,8 @@ a {
 .watch-title,
 .list-student-score,
 .update,
-.delete {
+.delete,
+.lock {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -233,6 +234,11 @@ a {
     border-radius: 10px;
     cursor: pointer;
     font-weight: bold;
+}
+
+.lock {
+    background-color: rgb(213, 248, 59);
+    margin-right: 10px;
 }
 
 .watch-title {
@@ -313,7 +319,8 @@ hr {
 
 .input-class input[type="text"],
 .input-class input[type="date"], 
-.input-class input[type="email"] {
+.input-class input[type="email"],
+.input-class input[type="number"] {
     border: none;
     outline: none;
     width: 80%;
@@ -741,6 +748,20 @@ hr {
     margin-top: 20px;
 }
 
+.print-score {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px !important;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.print-score img {
+    width: 25px;
+    margin-right: 5px;
+}
+
 /* bch */
 
 .bch-title {
@@ -796,8 +817,13 @@ hr {
 }
 
 .bch-position-class {
+    width: 95%;
     color: rgb(147, 147, 147);
     margin: 10px 0;
+    display: flex;
+    justify-content: center;
+    padding: 0 10px;
+    overflow: auto;
 }
 
 .bch-position-class span {
@@ -1435,7 +1461,7 @@ hr {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* object-position: top; */
+    object-position: top;
 }
 
 /* input[type="file"] {

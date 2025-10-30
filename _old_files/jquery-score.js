@@ -1820,14 +1820,35 @@ $(document).ready(function(){
     });
 
     $('.watch-score-old > div > div:nth-child(3)').click(function(){
-        var value = $('.select-NHHK').val();
-        if(value != null){
-            var [hocky, namhoc] = value.split(" ");
-            window.location.href = "index.php?request=scoreWatch&hocky=" + hocky + "&namhoc=" + namhoc;
+        var check = $(this).attr('value');
+        if(check == null){
+            var value = $('.select-NHHK').val();
+            if(value != null){
+                var [hocky, namhoc] = value.split(" ");
+                window.location.href = "index.php?request=scoreWatch&hocky=" + hocky + "&namhoc=" + namhoc;
+            }
+            else{
+                alert("Vui lòng chọn học kỳ!");
+            }
         }
         else{
-            alert("Vui lòng chọn học kỳ!");
+            var value = $('.select-NHHK').val();
+            if(value != null){
+                var [hocky, namhoc] = value.split(" ");
+                window.location.href = "index.php?request=scoreWatchMobile&hocky=" + hocky + "&namhoc=" + namhoc;
+            }
+            else{
+                alert("Vui lòng chọn học kỳ!");
+            }
         }
+    });
+    $('.print-score').click(function(){
+        var [idlop, hocky, namhoc] = $(this).attr('value').split(" ");
+        var newWindow = window.open("./process/diemmanager/diemprint.php?idlop=" + idlop + "&hocky=" + hocky + "&namhoc=" + namhoc);
+        newWindow.onload = function() {
+            newWindow.print();
+        };
+        newWindow.print();
     });
 
     // Tong

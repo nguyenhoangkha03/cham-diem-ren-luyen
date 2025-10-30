@@ -48,15 +48,15 @@
             </div>
             <div class="input-class">
                 <div>MSSV</div>
-                <input type="text" name="mssv" placeholder="Nhập mã số sinh viên" value="<?php echo $getsv->MASOSV; ?>">
+                <input required type="text" name="mssv" placeholder="Nhập mã số sinh viên" value="<?php echo $getsv->MASOSV; ?>">
             </div>
             <div class="input-class">
                 <div>Họ Tên</div>
-                <input type="text" name="hoten" placeholder="Nhập họ tên" value="<?php echo $getsv->HOTEN; ?>">
+                <input required type="text" name="hoten" placeholder="Nhập họ tên" value="<?php echo $getsv->HOTEN; ?>">
             </div>
             <div class="input-class">
                 <div>Ngày Sinh</div>
-                <input type="date" name="ngaysinh" value="<?php echo $getsv->NGAYSINH; ?>">
+                <input required type="date" name="ngaysinh" value="<?php echo $getsv->NGAYSINH; ?>">
             </div>    
             <div class="input-class" style="margin-bottom: 20px;">
                 <div>Giới Tính</div>
@@ -84,19 +84,19 @@
             </div>  
             <div class="input-class">
                 <div>Địa Chỉ</div>
-                <input type="text" name="diachi" placeholder="Nhập địa chỉ" value="<?php echo $getsv->DIACHI; ?>">
+                <input required type="text" name="diachi" placeholder="Nhập địa chỉ" value="<?php echo $getsv->DIACHI; ?>">
             </div>
             <div class="input-class">
                 <div>Số Điện Thoại</div>
-                <input type="text" name="sdt" placeholder="Nhập số điện thoại" value="<?php echo $getsv->SDT; ?>">
+                <input required type="text" name="sdt" placeholder="Nhập số điện thoại" value="<?php echo $getsv->SDT; ?>">
             </div> 
             <div class="input-class">
                 <div>Email</div>
-                <input type="text" name="email" placeholder="Nhập Email" value="<?php echo $getsv->EMAIL; ?>">
+                <input required type="email" name="email" placeholder="Nhập Email" value="<?php echo $getsv->EMAIL; ?>">
             </div>  
             <div class="input-class">
                 <div>Chức Vụ</div>
-                <input type="text" name="chucvu" placeholder="Nhập chức vụ" value="<?php echo $getsv->CHUCVU; ?>">
+                <input required type="text" name="chucvu" placeholder="Nhập chức vụ" value="<?php echo $getsv->CHUCVU; ?>">
             </div>  
             <div class="input-class">
                 <div>Hình Ảnh</div>

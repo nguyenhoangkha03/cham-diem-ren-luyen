@@ -34,15 +34,15 @@
             <hr>
             <div class="input-class">
                 <div>Tên lớp</div>
-                <input type="text" name="tenlop" placeholder="Nhập tên lớp" value="<?php echo $getlop->TENLOP; ?>">
+                <input required type="text" name="tenlop" placeholder="Nhập tên lớp" value="<?php echo $getlop->TENLOP; ?>">
             </div>
             <div class="input-class">
                 <div>Khóa học</div>
-                <input type="text" name="khoahoc" placeholder="Nhập khóa học" value="<?php echo $getlop->KHOAHOC; ?>">
+                <input required type="text" name="khoahoc" placeholder="Nhập khóa học" value="<?php echo $getlop->KHOAHOC; ?>">
             </div>
             <div class="input-class">
                 <div>Số lượng sinh viên</div>
-                <input type="text" name="soluongsinhvien" placeholder="Nhập số lượng sinh viên" value="<?php echo $getlop->SOLUONGSV; ?>">
+                <input required type="number" name="soluongsinhvien" placeholder="Nhập số lượng sinh viên" value="<?php echo $getlop->SOLUONGSV; ?>">
             </div>         
         </div>
         <div class="add-right">

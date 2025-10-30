@@ -12,23 +12,34 @@
                 $taikhoan = new Taikhoan();
                 $check = $taikhoan->TaikhoanCheckLogin($username, $password);
                 if($check != null){
-                    $quyen = new Quyen();
-                    $getquyen = $quyen->QuyenGetbyId($check->ID_QUYEN);
-                    if($getquyen->MAQUYEN == 'admin'){
-                        $_SESSION['ADMIN'] = $username;
-                        header('location:../../index.php');
-                    }
-                    else if($getquyen->MAQUYEN == 'bch'){
-                        $_SESSION['BCH'] = $username;
-                        header('location:../../index.php');
-                    }
-                    else if($getquyen->MAQUYEN == 'bcs'){
-                        $_SESSION['BCS'] = $username;
-                        header('location:../../index.php');
+                    if($check->TRANGTHAI == 1){
+                        $quyen = new Quyen();
+                        $getquyen = $quyen->QuyenGetbyId($check->ID_QUYEN);
+                        if($getquyen->MAQUYEN == 'admin'){
+                            $_SESSION['ADMIN'] = $username;
+                            header('location:../../index.php');
+                        }
+                        else if($getquyen->MAQUYEN == 'bch'){
+                            $_SESSION['BCH'] = $username;
+                            header('location:../../index.php');
+                        }
+                        else if($getquyen->MAQUYEN == 'bcs'){
+                            $_SESSION['BCS'] = $username;
+                            header('location:../../index.php');
+                        }
+                        else{
+                            $_SESSION['STUDENT'] = $username;
+                            header('location:../../index.php');
+                        }
                     }
                     else{
-                        $_SESSION['STUDENT'] = $username;
-                        header('location:../../index.php');
+                        echo '<script>';
+                        echo 'if(confirm("Tài khoản bị khóa")){';
+                        echo 'window.location.href="../../login/index.php"';
+                        echo '}else{';
+                        echo 'window.location.href="../../login/index.php"';
+                        echo '}';
+                        echo '</script>';
                     }
                 }
                 else{
@@ -61,6 +72,20 @@
                 session_destroy();
                 header('location:../../index.php');
                 break;  
+            case 'lock':
+                $taikhoan = new Taikhoan();
+                $idtk = $_GET['idtk'];
+                $gettk = $taikhoan->TaiKhoanGetById($idtk);
+
+                if($gettk->TRANGTHAI == 1){
+                    $result = $taikhoan->TaiKhoanLock($idtk);
+                }
+                else{
+                    $result = $taikhoan->TaiKhoanUnLock($idtk);
+                }
+                
+                header('location:../../index.php?request=taikhoanView');
+                break;
             case 'changePassword':
                 if(isset($_SESSION['ADMIN'])){
                     $username = $_SESSION['ADMIN'];
@@ -78,7 +103,8 @@
                 $gettaikhoan = $taikhoan->TaiKhoanGetByUsername($username);
 
                 $passwordOld = $_POST['passOld'];
-                if($gettaikhoan->PASSWORD == $passwordOld){
+                // Sử dụng password_verify để kiểm tra password cũ
+                if(password_verify($passwordOld, $gettaikhoan->PASSWORD)){
                     $passwordNew = $_POST['passNew'];
                     $update = $taikhoan->TaiKhoanUpdatePass($passwordNew, $gettaikhoan->ID_TK);
                     header('location:../../index.php?request=profile');

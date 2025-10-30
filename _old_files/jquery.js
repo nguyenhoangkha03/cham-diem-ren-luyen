@@ -1,4 +1,14 @@
 $(document).ready(function(){
+    if(window.innerWidth <= 600){
+        $('.score-view').click(function(){
+            window.location.href = "index.php?request=scoreViewMobile"
+        });
+    }
+    else {
+        $('.score-view').click(function(){
+            window.location.href = "index.php?request=scoreView"
+        });
+    }
     $('.logo').click(function(){
         window.location.href = "index.php";
     });
@@ -39,6 +49,10 @@ $(document).ready(function(){
     $(document).on("click", ".update-student", function(e){
         var value = $(this).attr('value');
         window.location.href = "index.php?request=sinhvienUpdate&idsv=" + value;
+    });
+    $(document).on("click", ".lock-taikhoan", function(e){
+        var value = $(this).attr('value');
+        window.location.href = "./process/taikhoan/taikhoanAct.php?reqact=lock&idtk=" + value;
     });
     $('.search-class').on('input', function(){
         var value = $(this).val();
@@ -555,17 +569,7 @@ $(document).ready(function(){
         var value = $(this).attr('value');
         window.location.href = "./process/vbhd/vbhdAct.php?reqact=delete&id=" + value;
     });
-    
-    if(window.innerWidth <= 600){
-        $('.score-view').click(function(){
-            window.location.href = "index.php?request=scoreViewMobile"
-        });
-    }
-    else {
-        $('.score-view').click(function(){
-            window.location.href = "index.php?request=scoreView"
-        });
-    }
+
 
 
     $('.mySelect').select2();

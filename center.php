@@ -3,7 +3,7 @@
         $request = $_GET['request'];
         switch($request){
             case 'lopView':
-                require './process/lop/lopView.php';
+                require './process/lop/lopView-new.php';
                 break;
             case 'lopAdd':
                 require './process/lop/lopAdd.php';
@@ -12,7 +12,7 @@
                 require './process/lop/lopUpdate.php';
                 break;
             case 'sinhvienView':
-                require './process/sinhvien/sinhvienView.php';
+                require './process/sinhvien/sinhvienView-new.php';
                 break;
             case 'sinhvienAdd':
                 require './process/sinhvien/sinhvienAdd.php';
@@ -21,10 +21,10 @@
                 require './process/sinhvien/sinhvienUpdate.php';
                 break;
             case 'scoreView':
-                require './process/bangdiem/bangdiemView.php';
+                require './process/bangdiem/bangdiemView-new.php';
                 break;
             case 'bchView':
-                require './process/bch/bchView.php';
+                require './process/bch/bchView-new.php';
                 break;
             case 'bchAdd':
                 require './process/bch/bchView.php';
@@ -36,13 +36,13 @@
                 require './process/bch/bchUpdate.php';
                 break;
             case 'vbhdView':
-                require './process/vbhd/vbhdView.php';
+                require './process/vbhd/vbhdView-new.php';
                 break;
             case 'profile':
-                require './profile.php';
+                require './profile-new.php';
                 break;
             case 'taikhoanView':
-                require './process/taikhoan/taikhoanView.php';
+                require './process/taikhoan/taikhoanView-new.php';
                 break; 
             case 'taikhoanAdd':
                 require './process/taikhoan/taikhoanAdd.php';
@@ -57,16 +57,16 @@
                 require './process/bangdiem/bcs_cham.php';
                 break;
             case 'managerScoreLop':
-                require './process/diemmanager/lopmanager.php';
+                require './process/diemmanager/lopmanager-new.php';
                 break;
             case 'managerScoreSV':
-                require './process/diemmanager/svmanager.php';
+                require './process/diemmanager/svmanager-new.php';
                 break;
             case 'bchMark':
                 require './process/diemmanager/bch_cham.php';
                 break;
             case 'scoreOfSV':
-                require './process/diemmanager/diemofsv.php';
+                require './process/diemmanager/diemofsv-new.php';
                 break;
             case 'scoreWatch':
                 require './process/bangdiem/bangdiemWatch.php';
@@ -74,11 +74,14 @@
             case 'scoreViewMobile':
                 require './process/bangdiem/bangdiemViewMobile.php';
                 break;
+            case 'scoreWatchMobile':
+                require './process/bangdiem/bangdiemWatchMobile.php';
+                break;
             default:
-                require './default.php';
+                require './default-new.php';
         }
     }
     else{
-        require './default.php';
+        require './default-new.php';
     }
 ?>

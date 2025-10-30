@@ -2,11 +2,7 @@
     if(!isset($_SESSION['ADMIN'])){
         echo '<script>window.location.href = "index.php";</script>';
     }
-    //require './database/sinhvienCls.php';
-    //require './database/lopCls.php';
-    //$lop = new Lop();
     $getAllLop = $lop->LopGetAll();
-    //$sinhvien = new Sinhvien();
 ?>
 <div class="address-profile" style="margin-bottom: 20px;">
     <div>THÊM BAN CHẤP HÀNH MỚI</div>
@@ -35,15 +31,15 @@
             </div>
             <div class="input-class">
                 <div>MSSV</div>
-                <input type="text" name="mssv" placeholder="Nhập mã số sinh viên" value="">
+                <input required type="text" name="mssv" placeholder="Nhập mã số sinh viên" value="">
             </div>
             <div class="input-class">
                 <div>Họ Tên</div>
-                <input type="text" name="hoten" placeholder="Nhập họ tên" value="">
+                <input required type="text" name="hoten" placeholder="Nhập họ tên" value="">
             </div>
             <div class="input-class">
                 <div>Ngày Sinh</div>
-                <input type="date" name="ngaysinh" value="">
+                <input required type="date" name="ngaysinh" value="">
             </div>    
             <div class="input-class" style="margin-bottom: 20px;">
                 <div>Giới Tính</div>
@@ -56,25 +52,25 @@
             </div>  
             <div class="input-class">
                 <div>Địa Chỉ</div>
-                <input type="text" name="diachi" placeholder="Nhập địa chỉ" value="">
+                <input required type="text" name="diachi" placeholder="Nhập địa chỉ" value="">
             </div>
             <div class="input-class">
                 <div>Số Điện Thoại</div>
-                <input type="text" name="sdt" placeholder="Nhập số điện thoại" value="">
+                <input required type="text" name="sdt" placeholder="Nhập số điện thoại" value="">
             </div> 
             <div class="input-class">
                 <div>Email</div>
-                <input type="email" name="email" placeholder="Nhập Email" value="">
+                <input required type="email" name="email" placeholder="Nhập Email" value="">
             </div>  
             <div class="input-class">
                 <div>Chức Vụ</div>
-                <input type="text" name="chucvu" placeholder="Nhập chức vụ" value="">
+                <input required type="text" name="chucvu" placeholder="Nhập chức vụ" value="">
             </div>  
             <div class="input-class">
                 <div>Hình Ảnh</div>
                 <label for="file-upload" class="custom-file-input">
                     Choose File
-                    <input type="file" id="file-upload" name="file-upload">
+                    <input required type="file" id="file-upload" name="file-upload">
                 </label>
                 <div class="file-name" id="file-name-display"></div>
             </div>    
